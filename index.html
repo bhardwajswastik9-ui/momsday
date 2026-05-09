@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Mother's Day 🌹 Mummy</title>
+  <meta name="description" content="A heartfelt Mother's Day surprise website made with love for the most special woman in the world — Mummy." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== FLOATING PETALS ===== -->
+  <div id="petals-container" aria-hidden="true"></div>
+
+  <!-- ===== SPARKLE CONTAINER ===== -->
+  <div id="sparkle-container" aria-hidden="true"></div>
+
+  <!-- ===== STICKY NAV ===== -->
+  <nav id="main-nav">
+    <button class="nav-btn active" id="nav-home" onclick="showSection('home')">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">HOME</span>
+    </button>
+    <button class="nav-btn" id="nav-balloons" onclick="showSection('balloons')">
+      <span class="nav-icon">🎈</span>
+      <span class="nav-label">BALLOONS</span>
+    </button>
+    <button class="nav-btn" id="nav-gallery" onclick="showSection('gallery')">
+      <span class="nav-icon">📸</span>
+      <span class="nav-label">GALLERY</span>
+    </button>
+    <button class="nav-btn" id="nav-message" onclick="showSection('message')">
+      <span class="nav-icon">✉️</span>
+      <span class="nav-label">LETTER</span>
+    </button>
+  </nav>
+
+  <!-- ===== SECTION: HOME ===== -->
+  <section id="section-home" class="section active">
+    <div class="home-inner">
+      <div class="top-banner">HAPPY MOTHER'S DAY &nbsp;·&nbsp; MAY 2026</div>
+
+      <p class="home-subtitle-top">To the woman who is my entire world</p>
+
+      <div class="photo-ring" id="photo-ring-home">
+        <img id="mom-photo" src="mom.png" alt="Mummy" />
+        <div class="ring-glow"></div>
+        <div class="ring-orbit">
+          <span class="orbit-dot"></span>
+        </div>
+      </div>
+
+      <h1 class="home-title">Mummy</h1>
+
+      <div class="rose-banner">🌹 Celebrated &amp; Endlessly Loved 🌹</div>
+
+      <p class="home-desc">
+        You are my strength, my safe place, and my greatest blessing.<br />
+        Every day I'm grateful to call you mine.
+      </p>
+
+      <div class="home-btns">
+        <button class="cta-btn" onclick="showSection('balloons')">
+          🎈 Pop the Balloons
+        </button>
+        <button class="cta-btn cta-secondary" onclick="showSection('message')">
+          ✉️ Read My Letter
+        </button>
+      </div>
+
+      <!-- Floating hearts -->
+      <div class="floating-hearts" aria-hidden="true">
+        <span>💖</span><span>🌸</span><span>💕</span><span>🌹</span><span>💗</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: BALLOONS ===== -->
+  <section id="section-balloons" class="section">
+    <div class="balloons-inner">
+      <div class="section-badge">✨ A LITTLE GAME FOR YOU ✨</div>
+      <h2 class="section-title">Pop the Balloons</h2>
+      <p class="section-sub">Each one holds a little surprise — tap to reveal 💝</p>
+
+      <div id="balloon-counter" class="balloon-counter">
+        <span id="popped-count">0</span> / <span id="total-count">6</span> popped
+      </div>
+
+      <div id="balloon-field" class="balloon-field">
+        <!-- Balloons injected by JS -->
+      </div>
+
+      <!-- All popped celebration -->
+      <div id="all-popped" class="all-popped hidden">
+        <div class="celebration-emoji">🎉</div>
+        <h3 class="celebration-title">You found them all!</h3>
+        <p class="celebration-sub">Now read the letter written just for you 💌</p>
+        <button class="cta-btn" onclick="showSection('message')">✉️ Read My Letter</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: GALLERY ===== -->
+  <section id="section-gallery" class="section">
+    <div class="gallery-inner">
+      <div class="section-badge">📸 MEMORIES WE MADE TOGETHER</div>
+      <h2 class="section-title gallery-title">Our Moments</h2>
+      <p class="section-sub">A lifetime of love, captured in frames 🌸</p>
+
+      <div class="polaroid-grid" id="polaroid-grid">
+        <!-- Injected by JS -->
+      </div>
+
+      <button class="cta-btn" onclick="showSection('message')" style="margin-top:20px">
+        ✉️ Read My Letter
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: MESSAGE ===== -->
+  <section id="section-message" class="section">
+    <div class="message-inner">
+      <div class="top-banner">A LETTER &nbsp;·&nbsp; WRITTEN JUST FOR YOU</div>
+      <h2 class="message-headline">With All My Love</h2>
+
+      <div class="letter-card" id="letter-card">
+        <div class="letter-deco">🌸</div>
+        <p class="letter-body" id="letter-body">
+          <!-- Text animated by JS -->
+        </p>
+        <p class="letter-sign" id="letter-sign" style="opacity:0;">— with love, your child 🌹</p>
+      </div>
+
+      <button class="cta-btn" id="replay-letter-btn" onclick="startLetterAnimation()" style="opacity:0; pointer-events:none; margin-top:4px;">
+        🔁 Read Again
+      </button>
+
+      <button class="cta-btn cta-secondary" onclick="showSection('home')" style="margin-top:4px;">
+        🏠 Back to Home
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== BALLOON POPUP MODAL ===== -->
+  <div id="balloon-modal" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-card">
+      <div class="polaroid modal-polaroid">
+        <div class="polaroid-img-wrap">
+          <div id="modal-emoji-display" class="polaroid-img-placeholder">💝</div>
+        </div>
+        <p id="modal-caption" class="polaroid-caption"></p>
+        <p class="polaroid-footer">WITH LOVE 🌹</p>
+      </div>
+      <button class="modal-btn" onclick="closeModalBtn()">🎈 Pop Another Balloon</button>
+    </div>
+  </div>
+
+  <!-- ===== MUSIC PLAYER ===== -->
+  <div id="music-player" class="music-player">
+    <div class="music-bars" id="music-bars">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <span class="music-label" id="music-label">♪ Playing</span>
+    <button class="music-pause-btn" id="music-pause-btn" onclick="toggleMusic()">⏸</button>
+  </div>
+
+  <!-- ===== BACKGROUND MUSIC — Aisa Kyun Maa ===== -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="bg-music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
